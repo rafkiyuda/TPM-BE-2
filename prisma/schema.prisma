@@ -1,0 +1,47 @@
+// ============================================================
+// schema.prisma -> definisi database BengkelKu
+// Relasi 1-to-N: 1 Category (jenis servis) punya BANYAK Service (antrian)
+// ============================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Koneksi ke MySQL. URL-nya diambil dari file .env (DATABASE_URL)
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Tabel kategori / jenis servis (contoh: Servis Rutin, Ganti Oli)
+model Category {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique @db.VarChar(100)
+  description String?   @db.VarChar(255)
+  basePrice   Int       @default(0) // harga dasar jasa servis
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Sisi "N" dari relasi: 1 kategori -> banyak antrian servis
+  services    Service[]
+
+  @@map("categories")
+}
+
+// Tabel antrian servis motor
+model Service {
+  id         Int      @id @default(autoincrement())
+  ownerName  String   @db.VarChar(100)
+  email      String   @db.VarChar(100)
+  plate      String   @db.VarChar(20)
+  cost       Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Foreign key ke tabel categories.
+  // onDelete: Restrict -> kategori TIDAK bisa dihapus kalau masih dipakai antrian
+  categoryId Int
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@map("services")
+}

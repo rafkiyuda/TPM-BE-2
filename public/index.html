@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BengkelKu - Antrian Servis Motor</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🔧 BengkelKu</h1>
+    <p>Sistem Antrian Servis Motor Sederhana</p>
+  </header>
+
+  <main>
+    <!-- ===================== FORM INPUT ===================== -->
+    <!-- Form ini dipakai untuk TAMBAH dan juga EDIT data antrian -->
+    <section class="card">
+      <h2 id="form-title">Tambah Antrian Servis</h2>
+
+      <!-- novalidate: validasi kita tangani sendiri di JavaScript -->
+      <form id="service-form" novalidate>
+        <div class="field">
+          <label for="ownerName">Nama Pemilik</label>
+          <input type="text" id="ownerName" name="ownerName" placeholder="cth: Budi Santoso" />
+          <small class="error" id="error-ownerName"></small>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="cth: budi@mail.com" />
+          <small class="error" id="error-email"></small>
+        </div>
+
+        <div class="field">
+          <label for="plate">Plat Nomor</label>
+          <input type="text" id="plate" name="plate" placeholder="cth: B 1234 XYZ" />
+          <small class="error" id="error-plate"></small>
+        </div>
+
+        <div class="field">
+          <label for="categoryId">Jenis Servis</label>
+          <!-- Pilihan diisi otomatis dari GET /api/categories (lihat render.js) -->
+          <select id="categoryId" name="categoryId">
+            <option value="">-- Pilih jenis servis --</option>
+          </select>
+          <small class="error" id="error-categoryId"></small>
+        </div>
+
+        <div class="field">
+          <label for="cost">Estimasi Biaya (Rp)</label>
+          <input type="number" id="cost" name="cost" min="0" placeholder="cth: 150000" />
+          <small class="error" id="error-cost"></small>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submit-btn">Tambah</button>
+          <!-- Tombol batal hanya muncul saat mode edit -->
+          <button type="button" id="cancel-btn" class="secondary hidden">Batal Edit</button>
+        </div>
+      </form>
+
+      <!-- Tempat menampilkan pesan status (loading, sukses, error) -->
+      <p id="status" class="status"></p>
+    </section>
+
+    <!-- ===================== DAFTAR DATA ===================== -->
+    <section class="card">
+      <h2>Daftar Antrian</h2>
+
+      <!-- Filter pencarian (memakai array method filter) -->
+      <input type="text" id="search" placeholder="Cari nama / plat nomor..." />
+
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Pemilik</th>
+            <th>Plat</th>
+            <th>Servis</th>
+            <th>Biaya</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <!-- Baris tabel diisi secara dinamis lewat render.js -->
+        <tbody id="service-list"></tbody>
+      </table>
+
+      <p id="summary" class="summary"></p>
+    </section>
+  </main>
+
+  <!-- type="module" wajib supaya bisa pakai import/export (ES Modules) -->
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
